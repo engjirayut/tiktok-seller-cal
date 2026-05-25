@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok Shop Fee Calculator 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --tiktok-black: #121212;
+            --tiktok-dark-card: #1e1e1e;
+            --tiktok-cyan: #00f2fe;
+            --tiktok-magenta: #fe094c;
+            --text-light: #f5f5f5;
+            --border-color: #333;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: var(--tiktok-black);
+            color: var(--text-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .calculator-card {
+            background: var(--tiktok-dark-card);
+            padding: 2rem;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 450px;
+            border: 1px solid var(--border-color);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 1.6rem;
+            margin: 0;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-shadow: -2px -2px 0 var(--tiktok-cyan), 2px 2px 0 var(--tiktok-magenta);
+        }
+
+        .header p {
+            font-size: 0.85rem;
+            color: #aaa;
+            margin-top: 8px;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.6rem;
+            font-weight: 400;
+            color: #ddd;
+        }
+
+        .price-input-wrapper {
+            position: relative;
+        }
+
+        .price-input-wrapper span {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 14px 45px 14px 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 1.3rem;
+            box-sizing: border-box;
+            outline: none;
+            background-color: #2a2a2a;
+            color: white;
+            transition: border-color 0.3s;
+        }
+
+        input[type="number"]:focus {
+            border-color: var(--tiktok-cyan);
+        }
+
+        .checkbox-group {
+            background: #252525;
+            padding: 14px;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-size: 0.9rem;
+            user-select: none;
+        }
+
+        .checkbox-item input {
+            margin-right: 12px;
+            width: 18px;
+            height: 18px;
+            accent-color: var(--tiktok-magenta);
+        }
+
+        .result-section {
+            border-top: 1px solid var(--border-color);
+            padding-top: 1.5rem;
+        }
+
+        .fee-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.9rem;
+            font-size: 0.95rem;
+            color: #ccc;
+        }
+
+        .fee-item.total-fee {
+            color: var(--tiktok-magenta);
+            font-weight: 600;
+            border-top: 1px dashed var(--border-color);
+            padding-top: 0.8rem;
+            margin-top: 0.8rem;
+        }
+
+        .final-amount {
+            background: linear-gradient(45deg, var(--tiktok-magenta), #bc0636);
+            color: white;
+            padding: 1.2rem;
+            border-radius: 16px;
+            text-align: center;
+            margin-top: 1.5rem;
+            box-shadow: 0 4px 15px rgba(254, 9, 76, 0.3);
+        }
+
+        .final-amount nobility {
+            font-size: 0.9rem;
+            display: block;
+            opacity: 0.9;
+        }
+
+        .final-amount span {
+            display: block;
+            font-size: 2rem;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        .note {
+            font-size: 0.75rem;
+            color: #666;
+            margin-top: 1.2rem;
+            text-align: center;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator-card">
+    <div class="header">
+        <h1>TikTok Shop Calculator</h1>
+        <p>คำนวณค่าธรรมเนียมสินค้าทั่วไป / Sticker (2026)</p>
+    </div>
+
+    <div class="input-group">
+        <label>ราคาขายสินค้าบน TikTok</label>
+        <div class="price-input-wrapper">
+            <input type="number" id="priceInput" value="79" oninput="calculate()">
+            <span>บาท</span>
+        </div>
+    </div>
+
+    <div class="checkbox-group">
+        <label class="checkbox-item">
+            <input type="checkbox" id="programCheck" onchange="calculate()">
+            เข้าร่วมโปรแกรมส่งฟรี / คืนคอร์น (ประมาณ 5.35%)
+        </label>
+    </div>
+
+    <div class="result-section">
+        <div class="fee-item">
+            <span>ค่าธรรมเนียมคำสั่งซื้อ (Marketplace Commission 4.28%)</span>
+            <span id="commFee">0.00</span>
+        </div>
+        <div class="fee-item">
+            <span>ค่าธรรมเนียมการทำธุรกรรม (Transaction Fee 3.21%)</span>
+            <span id="transFee">0.00</span>
+        </div>
+        <div class="fee-item" id="programRow" style="display: none; color: #aaa;">
+            <span>ค่าบริการโปรแกรมพิเศษทางการตลาด (5.35%)</span>
+            <span id="programFee">0.00</span>
+        </div>
+        <div class="fee-item total-fee">
+            <span>รวมเงินที่ TikTok หักออก</span>
+            <span id="totalDeduction">0.00</span>
+        </div>
+    </div>
+
+    <div class="final-amount">
+        <nobility>รายรับสุทธิที่จะโอนเข้าบัญชีคุณ</nobility>
+        <span id="finalNet">0.00</span>
+    </div>
+
+    <p class="note">* อัตราคำนวณนี้รวมภาษีมูลค่าเพิ่ม (VAT 7%) แล้ว<br>ค่าธรรมเนียมอาจมีการเปลี่ยนแปลงตามนโยบายและหมวดหมู่เฉพาะของ TikTok Shop</p>
+</div>
+
+<script>
+    function calculate() {
+        const price = parseFloat(document.getElementById('priceInput').value) || 0;
+        const isProgramActive = document.getElementById('programCheck').checked;
+
+        // อัตราค่าธรรมเนียมหลักของ TikTok Shop (รวม VAT 7% แล้ว)
+        const commRate = 0.0428;     // ค่าคอมมิชชันพื้นฐานเริ่มต้น 4% + VAT = 4.28% (ขึ้นอยู่กับหมวดหมู่สติกเกอร์/ไลฟ์สไตล์)
+        const transRate = 0.0321;    // ค่าบริการธุรกรรม 3% + VAT = 3.21%
+        const programRate = 0.0535;  // ค่าธรรมเนียมโปรแกรมการตลาดเสริม (เช่น ส่งฟรี Xtra) 5% + VAT = 5.35%
+
+        // คำนวณรายจ่ายแยกประเภท
+        const commFee = price * commRate;
+        const transFee = price * transRate;
+        const programFee = isProgramActive ? (price * programRate) : 0;
+        
+        // ควบคุมการแสดงผลแถวโปรแกรมเสริม
+        document.getElementById('programRow').style.display = isProgramActive ? 'flex' : 'none';
+
+        const totalDeduction = commFee + transFee + programFee;
+        const finalNet = price - totalDeduction;
+
+        // แสดงผลลัพธ์บน UI (ปัดเศษทศนิยม 2 ตำแหน่ง)
+        document.getElementById('commFee').innerText = `- ${commFee.toFixed(2)}`;
+        document.getElementById('transFee').innerText = `- ${transFee.toFixed(2)}`;
+        document.getElementById('programFee').innerText = `- ${programFee.toFixed(2)}`;
+        document.getElementById('totalDeduction').innerText = `- ${totalDeduction.toFixed(2)}`;
+        document.getElementById('finalNet').innerText = `${Math.max(0, finalNet).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})} ฿`;
+    }
+
+    // เรียกฟังก์ชันครั้งแรกทันทีเมื่อเปิดหน้าเว็บบนเบราว์เซอร์
+    calculate();
+</script>
+
+</body>
+</html>
